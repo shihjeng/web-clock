@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>桌面智慧時鐘</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app-canvas">
+    <!-- 上方工具列 (對應 TopToolbarController.cs) -->
+    <header id="top-toolbar" class="toolbar-zone">
+      <div id="top-toolbar-content" class="panel-content">
+        <div id="date-display" class="info-item">2026/01/01 週四</div>
+        <div id="battery-display" class="info-item">
+          <span id="battery-text">--%</span>
+          <span id="charging-icon" class="charging-icon" title="充電中">⚡</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 中央主要時間區 (對應 TimeDisplay.cs) -->
+    <main id="center-stage">
+      <div id="time-container" title="點擊切換 12/24 小時制">
+        <span id="time-text">00:00</span>
+        <span id="ampm-text"></span>
+      </div>
+    </main>
+
+    <!-- 右側面板 (對應 SidePanelController.cs & ESP32C3SwitchController.cs) -->
+    <aside id="side-panel" class="side-zone">
+      <div id="side-panel-content" class="panel-content">
+        <button id="esp32-switch-btn" class="icon-btn" title="點擊切換開關 / 長按重置">
+          <span id="esp32-state-label">無裝置</span>
+        </button>
+        <div id="esp32-status-text" class="status-text hidden"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 載入主程式入口 (ES Module) -->
+  <script type="module" src="js/App.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+/* 基本重置與全螢幕防選取 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+
+/* 主畫布 (對應 1920x1080 等比例概念，改用 vw/vh/vmin 自適應各種螢幕) */
+#app-canvas {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== 上方工具列 ===== */
+#top-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 12vh;
+  min-height: 72px;
+  z-index: 20;
+  cursor: pointer;
+}
+
+#top-toolbar-content {
+  width: 100%;
+  height: 100%;
+  padding: 0 4vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(20, 20, 20, 0.75);
+  transition: transform 0.3s ease;
+}
+
+.info-item {
+  font-size: clamp(16px, 3vw, 32px);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.charging-icon {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* ===== 中央時間區 ===== */
+#center-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+#time-container {
+  display: flex;
+  align-items: center;
+  gap: 1.5vw;
+  cursor: pointer;
+}
+
+#time-text {
+  font-size: clamp(64px, 24vw, 320px);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+#ampm-text {
+  font-size: clamp(18px, 4vw, 48px);
+  font-weight: 600;
+  white-space: pre-line;
+  line-height: 1.1;
+  min-width: 2.5ch;
+}
+
+/* ===== 右側面板 ===== */
+#side-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100vh;
+  z-index: 15;
+  cursor: pointer;
+}
+
+#side-panel-content {
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 20, 20, 0.75);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  transition: transform 0.3s ease;
+}
+
+.icon-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid #666;
+  background: #222;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.status-text {
+  font-size: 12px;
+  text-align: center;
+  color: #ffcc00;
+  word-break: break-word;
+}
+
+.hidden {
+  display: none;
+}
+
+/* 隱藏滑動狀態 Class (之後給 Toolbar / SidePanel JS 切換用) */
+.slide-up-hidden {
+  transform: translateY(-100%);
+}
+
+.slide-right-hidden {
+  transform: translateX(100%);
+}
