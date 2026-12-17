@@ -41,5 +41,11 @@
 
   <!-- 載入主程式入口 (ES Module) -->
   <script type="module" src="js/App.js"></script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+  }
+</script>
 </body>
 </html>
