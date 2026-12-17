@@ -40,15 +40,21 @@ html, body {
   cursor: pointer;
 }
 
+/* 確保上方工具列內容容器是定位基準 */
 #top-toolbar-content {
-  width: 100%;
-  height: 100%;
-  padding: 0 4vw;
+  position: relative;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end; /* 讓電量區塊維持靠右 */
   align-items: center;
-  background: rgba(20, 20, 20, 0.75);
-  transition: transform 0.3s ease;
+  width: 100%;
+}
+
+/* 將日期與星期鎖定在正上方正中央 */
+#date-display {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap; /* 避免窄螢幕時換行 */
 }
 
 .info-item {
@@ -81,10 +87,12 @@ html, body {
 }
 
 #time-text {
-  font-size: clamp(64px, 24vw, 320px);
-  font-weight: 700;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+  /* 依螢幕寬度與高度自動撐到最大，同時避免上下或左右切邊 */
+  font-size: clamp(100px, min(33vw, 68vh), 500px);
+  line-height: 0.9;          /* 壓縮上下隱形留白，讓數字能再更大 */
+  letter-spacing: -0.03em;   /* 稍微收緊字距，橫向空間更充裕 */
+  font-variant-numeric: tabular-nums; /* 固定每個數字寬度，跳秒/換分時畫面不晃動 */
+  white-space: nowrap;
 }
 
 #ampm-text {
