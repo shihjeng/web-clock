@@ -87,12 +87,16 @@ html, body {
 }
 
 #time-text {
-  /* 依螢幕寬度與高度自動撐到最大，同時避免上下或左右切邊 */
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900; /* 極粗筆畫 */
   font-size: clamp(100px, min(33vw, 68vh), 500px);
-  line-height: 0.9;          /* 壓縮上下隱形留白，讓數字能再更大 */
-  letter-spacing: -0.03em;   /* 稍微收緊字距，橫向空間更充裕 */
-  font-variant-numeric: tabular-nums; /* 固定每個數字寬度，跳秒/換分時畫面不晃動 */
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
+
+  /* 如果想要跟參考圖一樣偏「高瘦」，加上這一行拉高 15% */
+  transform: scaleY(1.15);
 }
 
 #ampm-text {
